@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EMBER BREW</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page page--project">
+  <div class="bg-glow"></div>
+
+  <header class="topbar">
+    <div class="topbar__center">
+      <div class="logo"><span class="logo__dot"></span></div>
+      <div>
+        <div class="brand">EMBER BREW</div>
+        <div class="muted small">Coffee Roasters</div>
+      </div>
+    </div>
+
+    <!-- ✅ ONLY these are English -->
+    <nav class="topbar__nav" id="nav">
+      <a href="#about">ABOUT</a>
+      <a href="#menu">MENU</a>
+      <a href="#gallery">GALLERY</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+
+    <button class="icon-btn topbar__menu" id="menuBtn" aria-label="Menu">☰</button>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__left">
+        <p class="chip">コーヒーロースター</p>
+        <h1 class="hero__title">
+          毎日に、<span class="accent">やさしい一杯</span>を。
+        </h1>
+        <p class="hero__desc">
+          丁寧にローストした豆と、落ち着いた空間。<br>
+          ほっと一息つけるコーヒー体験をお届けします。
+        </p>
+
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#menu">メニューを見る</a>
+          <a class="btn btn--ghost" href="#contact">お問い合わせ</a>
+        </div>
+      </div>
+
+      <div class="hero__art">
+        <img src="images/hero.jpg" alt="EMBER BREW Hero">
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="section__head">
+        <h2 class="section__title">ABOUT</h2>
+        <p class="section__sub">こだわりの豆、丁寧な一杯。</p>
+      </div>
+
+      <div class="grid2">
+        <article class="card">
+          <div class="card__body">
+            <h3 class="card__title">EMBER BREWについて</h3>
+            <p class="muted">
+              私たちは、小ロットで丁寧に焙煎し、香りとバランスを大切にしたコーヒーを提供します。<br>
+              季節ごとの豆や、手淹れの抽出も楽しめます。
+            </p>
+            <ul class="list">
+              <li>小ロット焙煎</li>
+              <li>季節のビーンズ</li>
+              <li>ハンドドリップ</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card card--media">
+          <img class="media" src="images/about.jpg .jpg" alt="Coffee beans">
+          <div class="caption">香り豊かなロースト豆</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu" class="section">
+      <div class="section__head row-between">
+        <div>
+          <h2 class="section__title">MENU</h2>
+          <p class="section__sub">コーヒー・ラテ・デザート</p>
+        </div>
+
+        <!-- filter buttons can stay English or Japanese — but you asked “only section names English”,
+             so I made these Japanese -->
+        <div class="filters" id="filters">
+          <button class="pill is-active" data-filter="all">すべて</button>
+          <button class="pill" data-filter="coffee">コーヒー</button>
+          <button class="pill" data-filter="latte">ラテ</button>
+          <button class="pill" data-filter="dessert">デザート</button>
+        </div>
+      </div>
+
+      <div class="grid3" id="menuGrid"></div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section">
+      <div class="section__head">
+        <h2 class="section__title">GALLERY</h2>
+        <p class="section__sub">店内の雰囲気</p>
+      </div>
+
+      <div class="gallery">
+        <button class="gitem" data-src="images/gallery-1.jpg"><img src="images/gallery1.jpg" alt="Gallery 1"></button>
+        <button class="gitem" data-src="images/gallery-2.jpg"><img src="images/gallery2.jpg" alt="Gallery 2"></button>
+        <button class="gitem" data-src="images/gallery-3.jpg"><img src="images/gallery3.jpg" alt="Gallery 3"></button>
+        <button class="gitem" data-src="images/gallery-4.jpg"><img src="images/gallery4.jpg" alt="Gallery 4"></button>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="section__head">
+        <h2 class="section__title">CONTACT</h2>
+        <p class="section__sub">ご予約・お問い合わせ</p>
+      </div>
+
+      <div class="grid2">
+        <article class="card">
+          <div class="card__body">
+            <h3 class="card__title">店舗情報</h3>
+            <p class="muted">
+              東京都〇〇区〇〇 1-2-3<br>
+              営業時間：10:00 – 19:00<br>
+              TEL：03-0000-0000
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__body">
+            <h3 class="card__title">メッセージ</h3>
+            <form class="form" id="contactForm">
+              <label>
+                <span>お名前</span>
+                <input required type="text" placeholder="例）山田 太郎" />
+              </label>
+              <label>
+                <span>メール</span>
+                <input required type="email" placeholder="you@example.com" />
+              </label>
+              <label>
+                <span>内容</span>
+                <textarea required rows="4" placeholder="お問い合わせ内容をご入力ください"></textarea>
+              </label>
+              <div class="row-between">
+                <p class="muted small" id="formMsg"></p>
+                <button class="btn btn--primary" type="submit">送信</button>
+              </div>
+            </form>
+          </div>
+        </article>
+      </div>
+
+      <footer class="footer">
+        <p class="muted">© <span id="year"></span> EMBER BREW</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__overlay" id="modalOverlay"></div>
+    <div class="modal__panel">
+      <button class="icon-btn modal__close" id="modalClose" aria-label="Close">✕</button>
+      <img id="modalImg" alt="Preview">
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
